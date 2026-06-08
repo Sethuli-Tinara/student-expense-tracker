@@ -19,5 +19,6 @@ $('filtered-count').textContent=`${filtered.length} expense${filtered.length===1
 $('expense-form').onsubmit=e=>{e.preventDefault();const value=cents($('amount').value),note=$('note').value.trim(),date=$('date').value;if(!Number.isSafeInteger(value)||value<=0||value>99999999900||!note||!/^\d{4}-\d{2}-\d{2}$/.test(date)){notify('Enter a valid amount, description, and date.');return}state.expenses.push({id:crypto.randomUUID(),cents:value,note,category:$('category').value,date});const persisted=save();$('month').value=date.slice(0,7);$('search').value='';$('filter').value='';$('amount').value='';$('note').value='';render();if(persisted)notify('Expense added and saved');$('amount').focus()};
 $('month').onchange=()=>{if(!$('month').value)$('month').value=localDate().slice(0,7);render()};
 $('search').oninput=render;$('filter').onchange=render;
+$('budget-open').onclick=()=>{$('budget-month').textContent=new Date($('month').value+'-01T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});$('budget-amount').value=state.budgets[$('month').value]?state.budgets[$('month').value]/100:'';$('budget-dialog').showModal()};
 render();
 })();
