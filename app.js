@@ -20,5 +20,6 @@ $('expense-form').onsubmit=e=>{e.preventDefault();const value=cents($('amount').
 $('month').onchange=()=>{if(!$('month').value)$('month').value=localDate().slice(0,7);render()};
 $('search').oninput=render;$('filter').onchange=render;
 $('budget-open').onclick=()=>{$('budget-month').textContent=new Date($('month').value+'-01T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});$('budget-amount').value=state.budgets[$('month').value]?state.budgets[$('month').value]/100:'';$('budget-dialog').showModal()};
+$('budget-form').onsubmit=e=>{e.preventDefault();const amount=cents($('budget-amount').value);if(!Number.isSafeInteger(amount)||amount<=0||amount>99999999900)return;state.budgets[$('month').value]=amount;const persisted=save();$('budget-dialog').close();render();if(persisted)notify('Monthly budget saved')};
 render();
 })();
