@@ -13,3 +13,25 @@ A browser-based expense tracker for students, built with HTML, CSS and JavaScrip
 - Export monthly expenses to CSV
 - Keep expenses and budgets saved in the browser
 
+## Run locally
+
+Clone or download the repository, then open `index.html` in a modern browser. For a consistent local origin, run:
+
+```sh
+python -m http.server 8000
+```
+
+Visit http://localhost:8000. No build or dependencies are required.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Dashboard structure, forms and dialogs |
+| `style.css` | Layout, typography and responsive styles |
+| `app.js` | Expense handling, summaries, local storage and export |
+
+## Data and calculations
+
+Amounts are stored as integer cents. The current month daily average uses elapsed calendar days; other months use the full calendar month. Currency settings change labels without converting amounts. Data stays in this browser and does not sync between devices. Clearing browser storage removes it. Export regularly; CSV import is not included.
+
