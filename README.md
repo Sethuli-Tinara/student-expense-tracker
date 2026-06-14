@@ -35,3 +35,23 @@ Visit http://localhost:8000. No build or dependencies are required.
 
 Amounts are stored as integer cents. The current month daily average uses elapsed calendar days; other months use the full calendar month. Currency settings change labels without converting amounts. Data stays in this browser and does not sync between devices. Clearing browser storage removes it. Export regularly; CSV import is not included.
 
+## Project period
+
+**June 1–14, 2026 · Two weeks**
+
+| Period | Focus |
+| --- | --- |
+| June 1–3 | Project setup, dashboard and responsive styles |
+| June 4–7 | Expense state, entry, monthly views and filters |
+| June 8–11 | Budgets, currency settings and CSV export |
+| June 12–14 | Storage feedback, documentation and verification |
+
+The 18-commit history was reconstructed from the completed app using the requested June dates. These timestamps represent the project timeline rather than contemporaneous development records.
+
+## Built with
+
+HTML5, CSS3 and vanilla JavaScript. Browser APIs: localStorage, Intl.NumberFormat, crypto.randomUUID, Blob and URL.createObjectURL. Google Fonts supplies DM Sans and Manrope, with local fallback fonts.
+
+## Possible extensions
+
+CSV import, editable entries, recurring expenses and optional cross-device sync.
