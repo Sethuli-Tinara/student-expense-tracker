@@ -39,6 +39,6 @@ Amounts are stored as integer cents. The current month daily average uses elapse
 
 HTML5, CSS3 and vanilla JavaScript. Browser APIs: localStorage, Intl.NumberFormat, crypto.randomUUID, Blob and URL.createObjectURL. Google Fonts supplies DM Sans and Manrope, with local fallback fonts.
 
-## Possible extensions
+## Possible extension
 
 CSV import, editable entries, recurring expenses and optional cross-device sync.
